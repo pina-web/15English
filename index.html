@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15분 파닉스 - 영어 기초학력 지도교재</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Gaegu:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFF8EC;
+  --bg-alt: #FFEFD3;
+  --ink: #2A2118;
+  --ink-soft: #5C4A38;
+  --paper: #FFFFFF;
+  --accent: #FF6B35;
+  --accent-soft: #FFB088;
+  --yellow: #FFC93C;
+  --green: #6BCB77;
+  --blue: #4D96FF;
+  --pink: #FF9EC4;
+  --purple: #B084CC;
+  --grid: rgba(42, 33, 24, 0.06);
+  --shadow-card: 0 4px 0 rgba(42, 33, 24, 0.15);
+  --shadow-pop: 0 8px 0 rgba(42, 33, 24, 0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* ============ HEADER ============ */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
+  border-bottom: 3px solid var(--ink);
+  padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.brand-mark {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  border: 3px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 16px;
+}
+.back-btn {
+  padding: 8px 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.1s;
+  display: none;
+}
+.back-btn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.back-btn.show { display: block; }
+
+/* ============ HOME ============ */
+.home {
+  padding: 24px 20px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero {
+  text-align: center;
+  padding: 32px 16px 40px;
+  position: relative;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 2px 2px 0 var(--ink);
+  margin-bottom: 16px;
+  transform: rotate(-2deg);
+}
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(36px, 8vw, 64px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+  position: relative;
+  display: inline-block;
+}
+.hero-title em::after {
+  content: '';
+  position: absolute;
+  left: -2%; right: -2%; bottom: 4%;
+  height: 14%;
+  background: var(--yellow);
+  z-index: -1;
+  border-radius: 4px;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.hero-deco {
+  position: absolute;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--accent-soft);
+  pointer-events: none;
+  opacity: 0.5;
+}
+.hero-deco.a { top: 20px; left: 10%; font-size: 60px; transform: rotate(-15deg); }
+.hero-deco.b { top: 40px; right: 10%; font-size: 50px; transform: rotate(12deg); color: var(--blue); }
+
+/* Section heading */
+.sec-head {
+  display: flex; align-items: baseline; gap: 12px;
+  margin: 32px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--ink-soft);
+}
+.sec-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 28px;
+  color: var(--accent);
+}
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.sec-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Unit grid */
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.unit-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 16px 14px;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+  min-height: 130px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.unit-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.unit-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.unit-card .num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.unit-card .letters {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 1;
+  margin: 8px 0;
+  letter-spacing: -0.04em;
+}
+.unit-card .label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.unit-card .corner {
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+.unit-card[data-section="0"] .num { color: var(--accent); }
+.unit-card[data-section="0"] .corner { background: var(--accent-soft); }
+.unit-card[data-section="1"] .num { color: var(--green); }
+.unit-card[data-section="1"] .corner { background: #B8E6BE; }
+.unit-card[data-section="2"] .num { color: var(--blue); }
+.unit-card[data-section="2"] .corner { background: #B8D4FF; }
+.unit-card[data-section="3"] .num { color: var(--purple); }
+.unit-card[data-section="3"] .corner { background: #DDC9F0; }
+.unit-card[data-section="4"] .num { color: var(--pink); }
+.unit-card[data-section="4"] .corner { background: #FFD4E5; }
+
+/* Special: intro card */
+.intro-card {
+  grid-column: 1 / -1;
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  padding: 20px;
+  min-height: auto;
+}
+.intro-card .letters { color: var(--yellow); font-size: 28px; }
+.intro-card .label { color: var(--bg-alt); }
+
+/* ============ UNIT VIEW ============ */
+.unit-view {
+  display: none;
+  padding: 16px 16px 100px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.unit-view.active { display: block; }
+
+.unit-banner {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-pop);
+  position: relative;
+  overflow: hidden;
+}
+.unit-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -10%;
+  width: 200px; height: 200px;
+  background: var(--accent-soft);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.unit-banner-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--accent);
+  position: relative;
+}
+.unit-banner-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+  position: relative;
+}
+
+/* Step tabs */
+.step-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.step-tab {
+  flex: 1;
+  padding: 10px 4px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink-soft);
+  transition: all 0.2s;
+}
+.step-tab.active {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+/* Step panels */
+.step-panel { display: none; animation: fadeUp 0.3s; }
+.step-panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.step-badge {
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-weight: 900;
+  font-size: 13px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.step-desc {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* STEP 1 - Sound builder */
+.sound-builders {
+  display: flex; flex-direction: column;
+  gap: 14px;
+}
+.builder {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; flex-wrap: wrap;
+}
+.b-tile {
+  background: var(--bg-alt);
+  border: 2.5px dashed var(--ink);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 32px;
+  min-width: 56px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.b-tile:hover { background: var(--yellow); transform: scale(1.05); }
+.b-tile.solid {
+  background: var(--accent);
+  color: white;
+  border-style: solid;
+  border-color: var(--ink);
+  font-size: 28px;
+  padding: 14px 22px;
+}
+.b-tile.solid:hover { background: #E55A28; }
+.b-op {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 26px;
+  color: var(--ink-soft);
+}
+
+/* STEP 2 - Word cards */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.word-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-align: center;
+}
+.word-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.word-card .img {
+  font-size: 42px;
+  margin-bottom: 8px;
+  display: block;
+  filter: saturate(1.1);
+}
+.word-card .word {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+}
+.word-card .word .hi {
+  color: var(--accent);
+}
+.word-card .ko {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.word-card .play {
+  margin-top: 8px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* STEP 3 - Sentences */
+.sentence-list { display: flex; flex-direction: column; gap: 12px; }
+.sentence-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex; align-items: center; gap: 14px;
+}
+.s-num {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  background: var(--accent);
+  color: white;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+}
+.s-content { flex: 1; }
+.s-en {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+.s-ko {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.s-play {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.s-play:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* STEP 4 - Quiz */
+.quiz-box {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-pop);
+  text-align: center;
+}
+.quiz-progress {
+  display: flex; justify-content: center; gap: 6px;
+  margin-bottom: 16px;
+}
+.q-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--ink);
+}
+.q-dot.done { background: var(--green); }
+.q-dot.current { background: var(--yellow); transform: scale(1.3); }
+.quiz-question {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.quiz-word {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 56px;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  color: var(--ink);
+  min-height: 60px;
+}
+.quiz-emoji { font-size: 64px; margin-bottom: 16px; }
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.q-opt {
+  background: var(--bg-alt);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 800;
+  font-size: 18px;
+  font-family: 'Fraunces', serif;
+  transition: all 0.15s;
+}
+.q-opt:hover { background: var(--yellow); }
+.q-opt.correct { background: var(--green); color: white; animation: pop 0.4s; }
+.q-opt.wrong { background: #FF8B8B; color: white; animation: shake 0.4s; }
+@keyframes pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.quiz-result {
+  display: none;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 28px;
+  margin-top: 16px;
+}
+.quiz-result.show { display: block; animation: fadeUp 0.4s; }
+.quiz-restart {
+  display: none;
+  margin-top: 16px;
+  background: var(--accent);
+  color: white;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.quiz-restart.show { display: inline-block; }
+.quiz-restart:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+
+/* Footer note */
+.unit-foot {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.unit-foot strong { color: var(--yellow); }
+
+/* Consonants page (intro) */
+.consonant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.cons-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.cons-letter {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+.cons-sound {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 4px 0;
+}
+.cons-word {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent);
+}
+.cons-mean {
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  z-index: 100;
+  transition: transform 0.3s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Print footer */
+.app-foot {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .unit-grid { grid-template-columns: repeat(2, 1fr); }
+  .word-grid { grid-template-columns: repeat(2, 1fr); }
+  .step-tab { font-size: 11px; padding: 8px 2px; }
+  .quiz-word { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-mark">15</div>
+    <span>분 파닉스</span>
+  </div>
+  <button class="back-btn" id="backBtn">← 목차</button>
+</header>
+
+<!-- HOME -->
+<main class="home" id="home">
+  <section class="hero">
+    <span class="hero-deco a">a</span>
+    <span class="hero-deco b">e</span>
+    <span class="hero-tag">서울특별시교육청 영어 기초학력 지도교재</span>
+    <h1 class="hero-title">읽기의 <em>첫걸음</em><br>15분 파닉스</h1>
+    <p class="hero-sub">하루 15분, 모음 5자 소리부터 단어와 문장 읽기까지. 22개 단원으로 영어 읽기의 기초를 다져보세요.</p>
+  </section>
+
+  <div class="sec-head">
+    <span class="sec-num">00</span>
+    <span class="sec-title">시작하기</span>
+  </div>
+  <div class="unit-grid">
+    <button class="unit-card intro-card" data-unit="intro">
+      <div>
+        <div class="letters">자음 21자 대표 음가</div>
+        <div class="label">Bb부터 Zz까지 — 자음의 소리와 단어를 함께 익혀요</div>
+      </div>
+    </button>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <span class="sec-title">짧게 소리 나는 모음</span>
+    <span class="sec-count">5개 단원</span>
+  </div>
+  <div class="unit-grid" id="grid-short"></div>
+
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <span class="sec-title">알파벳 이름으로 소리 나는 모음</span>
+    <span class="sec-count">5개 단원</span>
+  </div>
+  <div class="unit-grid" id="grid-long"></div>
+
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <span class="sec-title">두 개 자음이 만드는 새로운 소리</span>
+    <span class="sec-count">5개 단원</span>
+  </div>
+  <div class="unit-grid" id="grid-cons"></div>
+
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <span class="sec-title">두 개 모음이 만드는 새로운 소리</span>
+    <span class="sec-count">3개 단원</span>
+  </div>
+  <div class="unit-grid" id="grid-vow"></div>
+
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <span class="sec-title">기타</span>
+    <span class="sec-count">4개 단원</span>
+  </div>
+  <div class="unit-grid" id="grid-etc"></div>
+
+  <div class="app-foot">
+    출처: 서울특별시교육청 · 클래스카드 연계 학습 가능<br>
+    이 앱은 교재 내용을 인터랙티브하게 학습할 수 있도록 재구성한 학습 도구입니다.
+  </div>
+</main>
+
+<!-- UNIT VIEW -->
+<main class="unit-view" id="unitView"></main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATA ============ */
+const CONSONANTS = [
+  ['Bb','브','bat','박쥐'],['Cc(딱딱)','크','cat','고양이'],['Cc(부드러운)','스','cell','세포'],
+  ['Dd','드','dad','아빠'],['Ff','프','fan','선풍기'],['Gg(딱딱)','그','gum','껌'],
+  ['Gg(부드러운)','즈','gym','체육관'],['Hh','흐','hat','모자'],['Jj','즈','jam','잼'],
+  ['Kk','크','kick','차다'],['Ll','르','lip','입술'],['Mm','므','mom','엄마'],
+  ['Nn','느','net','그물'],['Pp','프','pen','펜'],['Qq','쿼','queen','여왕'],
+  ['Rr','뤄','red','빨간색'],['Ss','스','sun','태양'],['Tt','트','ten','숫자 10'],
+  ['Vv','브','vet','수의사'],['Ww','워','wig','가발'],['Xx','크스','ox','황소'],
+  ['Yy','여','yell','소리치다'],['Zz','즈','zigzag','지그재그']
+];
+
+const UNITS = [
+  // SHORT VOWELS
+  { id:1, section:0, title:'짧게 소리 나는 a', letter:'a', sound:'[애]',
+    builders:[['a','t','at'],['a','m','am'],['a','n','an']],
+    words:[
+      {w:'fat',hi:'a',ko:'뚱뚱한',emoji:'🐱'},
+      {w:'jam',hi:'a',ko:'잼',emoji:'🍓'},
+      {w:'can',hi:'a',ko:'캔',emoji:'🥫'},
+      {w:'hat',hi:'a',ko:'모자',emoji:'👒'},
+      {w:'ham',hi:'a',ko:'햄',emoji:'🥩'},
+      {w:'fan',hi:'a',ko:'선풍기',emoji:'🌀'},
+      {w:'hand',hi:'a',ko:'손',emoji:'✋'},
+      {w:'sad',hi:'a',ko:'슬픈',emoji:'😢'},
+      {w:'sand',hi:'a',ko:'모래',emoji:'🏖️'}
+    ],
+    sentences:[
+      {en:'I am sad.',ko:'나는 슬프다.'},
+      {en:'A fat cat is in a trash can.',ko:'뚱뚱한 고양이가 쓰레기통 안에 있다.'},
+      {en:'Two ants are in my hat.',ko:'개미 두 마리가 내 모자 안에 있다.'},
+      {en:'I like jams!',ko:'나는 잼을 좋아해!'}
+    ]},
+  { id:2, section:0, title:'짧게 소리 나는 e', letter:'e', sound:'[에]',
+    builders:[['e','d','ed'],['e','n','en'],['e','ll','ell']],
+    words:[
+      {w:'bed',hi:'e',ko:'침대',emoji:'🛏️'},
+      {w:'pen',hi:'e',ko:'펜',emoji:'🖊️'},
+      {w:'tell',hi:'e',ko:'말하다',emoji:'💬'},
+      {w:'red',hi:'e',ko:'빨간',emoji:'🟥'},
+      {w:'men',hi:'e',ko:'남자들',emoji:'👥'},
+      {w:'bell',hi:'e',ko:'종',emoji:'🔔'},
+      {w:'send',hi:'e',ko:'보내다',emoji:'✉️'},
+      {w:'spend',hi:'e',ko:'쓰다',emoji:'💸'},
+      {w:'dress',hi:'e',ko:'드레스',emoji:'👗'}
+    ],
+    sentences:[
+      {en:'The bell is red.',ko:'그 종은 빨갛다.'},
+      {en:'The men have red pens.',ko:'그 남자들은 빨간 펜을 가지고 있다.'},
+      {en:'Jen sent me a red dress.',ko:'젠이 나에게 빨간 드레스를 보냈다.'}
+    ]},
+  { id:3, section:0, title:'짧게 소리 나는 i', letter:'i', sound:'[이]',
+    builders:[['i','g','ig'],['i','n','in'],['i','d','id']],
+    words:[
+      {w:'pig',hi:'i',ko:'돼지',emoji:'🐷'},
+      {w:'win',hi:'i',ko:'이기다',emoji:'🏆'},
+      {w:'kid',hi:'i',ko:'아이',emoji:'🧒'},
+      {w:'wig',hi:'i',ko:'가발',emoji:'💇'},
+      {w:'bin',hi:'i',ko:'쓰레기통',emoji:'🗑️'},
+      {w:'did',hi:'i',ko:'했다',emoji:'✅'},
+      {w:'king',hi:'i',ko:'왕',emoji:'👑'},
+      {w:'sing',hi:'i',ko:'노래하다',emoji:'🎤'},
+      {w:'kick',hi:'i',ko:'차다',emoji:'🦵'}
+    ],
+    sentences:[
+      {en:'A king has a wig in a bag.',ko:'왕은 가방 안에 가발을 가지고 있다.'},
+      {en:"Don't kick the bin. It is bad.",ko:'쓰레기통을 차지 마라. 그것은 나쁘다.'},
+      {en:"The kid didn't sing with Dad.",ko:'그 아이는 아빠와 노래하지 않았다.'}
+    ]},
+  { id:4, section:0, title:'짧게 소리 나는 o', letter:'o', sound:'[아]',
+    builders:[['o','p','op'],['o','t','ot'],['o','ck','ock']],
+    words:[
+      {w:'cop',hi:'o',ko:'경찰',emoji:'👮'},
+      {w:'hot',hi:'o',ko:'뜨거운',emoji:'🌡️'},
+      {w:'sock',hi:'o',ko:'양말',emoji:'🧦'},
+      {w:'top',hi:'o',ko:'꼭대기',emoji:'⬆️'},
+      {w:'pot',hi:'o',ko:'냄비',emoji:'🍲'},
+      {w:'rock',hi:'o',ko:'바위',emoji:'🪨'},
+      {w:'stop',hi:'o',ko:'멈추다',emoji:'🛑'},
+      {w:'drop',hi:'o',ko:'떨어뜨리다',emoji:'💧'},
+      {w:'shop',hi:'o',ko:'가게',emoji:'🏪'}
+    ],
+    sentences:[
+      {en:'Cops stop a man with a box of socks.',ko:'경찰들이 양말 상자를 든 남자를 멈춰 세운다.'},
+      {en:'The big rock is dropping from the top.',ko:'큰 바위가 꼭대기에서 떨어지고 있다.'},
+      {en:'The black pot in the shop is hot.',ko:'그 가게의 검은 냄비는 뜨겁다.'}
+    ]},
+  { id:5, section:0, title:'짧게 소리 나는 u', letter:'u', sound:'[어]',
+    builders:[['u','p','up'],['u','g','ug'],['u','s','us']],
+    words:[
+      {w:'up',hi:'u',ko:'위로',emoji:'⬆️'},
+      {w:'bug',hi:'u',ko:'벌레',emoji:'🐞'},
+      {w:'us',hi:'u',ko:'우리',emoji:'👫'},
+      {w:'cup',hi:'u',ko:'컵',emoji:'🥛'},
+      {w:'hug',hi:'u',ko:'안다',emoji:'🤗'},
+      {w:'bus',hi:'u',ko:'버스',emoji:'🚌'},
+      {w:'rug',hi:'u',ko:'양탄자',emoji:'🟫'},
+      {w:'pump',hi:'u',ko:'펌프',emoji:'⛽'},
+      {w:'hump',hi:'u',ko:'혹',emoji:'🐫'}
+    ],
+    sentences:[
+      {en:'Dad hugs us.',ko:'아빠가 우리를 안아준다.'},
+      {en:'A cup is on a rug.',ko:'컵이 양탄자 위에 있다.'},
+      {en:'The bug has two humps on its back.',ko:'그 벌레는 등에 두 개의 혹이 있다.'}
+    ]},
+
+  // LONG VOWELS
+  { id:6, section:1, title:'알파벳 이름으로 소리 나는 a', letter:'a', sound:'[에이]',
+    builders:[['a','m+e','ame'],['a','n+e','ane'],['a','bl+e','able']],
+    words:[
+      {w:'name',hi:'a',ko:'이름',emoji:'🪪'},
+      {w:'tape',hi:'a',ko:'테이프',emoji:'📼'},
+      {w:'plane',hi:'a',ko:'비행기',emoji:'✈️'},
+      {w:'table',hi:'a',ko:'탁자',emoji:'🪑'},
+      {w:'cable',hi:'a',ko:'케이블',emoji:'🔌'},
+      {w:'face',hi:'a',ko:'얼굴',emoji:'😀'},
+      {w:'late',hi:'a',ko:'늦은',emoji:'⏰'},
+      {w:'maple',hi:'a',ko:'단풍',emoji:'🍁'}
+    ],
+    sentences:[
+      {en:'My name is Jane.',ko:'내 이름은 제인이다.'},
+      {en:'Jane makes a cute paper plane.',ko:'제인은 귀여운 종이비행기를 만든다.'},
+      {en:'There are some cables on the table.',ko:'탁자 위에 케이블 몇 개가 있다.'}
+    ]},
+  { id:7, section:1, title:'알파벳 이름으로 소리 나는 e', letter:'e', sound:'[이]',
+    builders:[['b','ee','bee'],['p','ea','pea'],['ee','n','een'],['ea','m','eam']],
+    words:[
+      {w:'bee',hi:'ee',ko:'벌',emoji:'🐝'},
+      {w:'tree',hi:'ee',ko:'나무',emoji:'🌳'},
+      {w:'queen',hi:'ee',ko:'여왕',emoji:'👸'},
+      {w:'tea',hi:'ea',ko:'차',emoji:'🍵'},
+      {w:'peach',hi:'ea',ko:'복숭아',emoji:'🍑'},
+      {w:'dream',hi:'ea',ko:'꿈',emoji:'💭'},
+      {w:'bean',hi:'ea',ko:'콩',emoji:'🫘'},
+      {w:'three',hi:'ee',ko:'셋',emoji:'3️⃣'},
+      {w:'teach',hi:'ea',ko:'가르치다',emoji:'👨‍🏫'}
+    ],
+    sentences:[
+      {en:'Bees fly around the tree.',ko:'벌들이 나무 주변을 난다.'},
+      {en:'The queen drinks tea.',ko:'여왕이 차를 마신다.'},
+      {en:'Jean will eat one more peach.',ko:'진이 복숭아를 하나 더 먹을 것이다.'}
+    ]},
+  { id:8, section:1, title:'알파벳 이름으로 소리 나는 i', letter:'i', sound:'[아이]',
+    builders:[['i','c+e','ice'],['i','d+e','ide'],['i','t+e','ite']],
+    words:[
+      {w:'rice',hi:'i',ko:'쌀',emoji:'🍚'},
+      {w:'slice',hi:'i',ko:'조각',emoji:'🍕'},
+      {w:'hide',hi:'i',ko:'숨다',emoji:'🙈'},
+      {w:'ride',hi:'i',ko:'타다',emoji:'🚴'},
+      {w:'wide',hi:'i',ko:'넓은',emoji:'↔️'},
+      {w:'kite',hi:'i',ko:'연',emoji:'🪁'},
+      {w:'slide',hi:'i',ko:'미끄럼틀',emoji:'🛝'},
+      {w:'nice',hi:'i',ko:'좋은',emoji:'👍'},
+      {w:'bike',hi:'i',ko:'자전거',emoji:'🚲'}
+    ],
+    sentences:[
+      {en:'Mike rides a bike.',ko:'마이크가 자전거를 탄다.'},
+      {en:'I ate a slice of pineapple.',ko:'나는 파인애플 한 조각을 먹었다.'},
+      {en:"Let's play hide and seek.",ko:'숨바꼭질하자.'}
+    ]},
+  { id:9, section:1, title:'알파벳 이름으로 소리 나는 o', letter:'o', sound:'[오우]',
+    builders:[['o','s+e','ose'],['o','n+e','one'],['o','e','oe'],['oa','t','oat']],
+    words:[
+      {w:'nose',hi:'o',ko:'코',emoji:'👃'},
+      {w:'cone',hi:'o',ko:'콘',emoji:'🍦'},
+      {w:'phone',hi:'o',ko:'전화',emoji:'📱'},
+      {w:'toe',hi:'oe',ko:'발가락',emoji:'🦶'},
+      {w:'boat',hi:'oa',ko:'배',emoji:'⛵'},
+      {w:'coat',hi:'oa',ko:'코트',emoji:'🧥'},
+      {w:'doe',hi:'oe',ko:'암사슴',emoji:'🦌'}
+    ],
+    sentences:[
+      {en:'Jo eats an ice-cream cone.',ko:'조가 아이스크림 콘을 먹는다.'},
+      {en:'The doe has a cute nose.',ko:'그 암사슴은 귀여운 코를 가지고 있다.'},
+      {en:'The coat is pink.',ko:'그 코트는 분홍색이다.'}
+    ]},
+  { id:10, section:1, title:'알파벳 이름으로 소리 나는 u', letter:'u', sound:'[유/우]',
+    builders:[['u','b+e','ube'],['u','g+e','uge'],['u','e','ue']],
+    words:[
+      {w:'glue',hi:'ue',ko:'풀',emoji:'🩹'},
+      {w:'blue',hi:'ue',ko:'파란',emoji:'🟦'},
+      {w:'tube',hi:'u',ko:'튜브',emoji:'🧴'},
+      {w:'cube',hi:'u',ko:'정육면체',emoji:'🟩'},
+      {w:'huge',hi:'u',ko:'거대한',emoji:'🥕'},
+      {w:'true',hi:'ue',ko:'진실',emoji:'✅'},
+      {w:'cute',hi:'u',ko:'귀여운',emoji:'🐱'}
+    ],
+    sentences:[
+      {en:'The tube is blue.',ko:'그 튜브는 파란색이다.'},
+      {en:'A man spins a huge cube.',ko:'한 남자가 거대한 큐브를 돌린다.'},
+      {en:'Cats are cute.',ko:'고양이들은 귀엽다.'}
+    ]},
+
+  // CONSONANT BLENDS
+  { id:11, section:2, title:'/쉬/ 소리 나는 sh', letter:'sh', sound:'[쉬]',
+    builders:[['sh','i','shi'],['sh','ee','shee'],['sh','ar','shar'],['i','sh','ish']],
+    words:[
+      {w:'ship',hi:'sh',ko:'배',emoji:'🚢'},
+      {w:'sheep',hi:'sh',ko:'양',emoji:'🐑'},
+      {w:'shark',hi:'sh',ko:'상어',emoji:'🦈'},
+      {w:'fish',hi:'sh',ko:'물고기',emoji:'🐟'},
+      {w:'sheet',hi:'sh',ko:'시트',emoji:'📄'},
+      {w:'shop',hi:'sh',ko:'가게',emoji:'🏪'},
+      {w:'shrimp',hi:'sh',ko:'새우',emoji:'🦐'}
+    ],
+    sentences:[
+      {en:'The fish is on the ship.',ko:'물고기가 배 위에 있다.'},
+      {en:'The shark will eat a shrimp.',ko:'상어가 새우를 먹을 것이다.'},
+      {en:'Shopping is fun.',ko:'쇼핑은 재미있다.'}
+    ]},
+  { id:12, section:2, title:'/취/ 소리 나는 ch', letter:'ch', sound:'[취]',
+    builders:[['','ch','ch'],['ch','e','che'],['ch','i','chi']],
+    words:[
+      {w:'beach',hi:'ch',ko:'해변',emoji:'🏖️'},
+      {w:'bench',hi:'ch',ko:'벤치',emoji:'🪑'},
+      {w:'chess',hi:'ch',ko:'체스',emoji:'♟️'},
+      {w:'peach',hi:'ch',ko:'복숭아',emoji:'🍑'},
+      {w:'cherry',hi:'ch',ko:'체리',emoji:'🍒'},
+      {w:'sandwich',hi:'ch',ko:'샌드위치',emoji:'🥪'},
+      {w:'chick',hi:'ch',ko:'병아리',emoji:'🐥'}
+    ],
+    sentences:[
+      {en:'He gave me three chicks.',ko:'그가 나에게 병아리 세 마리를 주었다.'},
+      {en:'They are playing chess.',ko:'그들은 체스를 두고 있다.'},
+      {en:'James likes sandwiches.',ko:'제임스는 샌드위치를 좋아한다.'}
+    ]},
+  { id:13, section:2, title:'/쓰/ 소리 나는 th', letter:'th', sound:'[쓰]',
+    builders:[['a','th','ath'],['ee','th','eeth'],['th','u','thu']],
+    words:[
+      {w:'bath',hi:'th',ko:'목욕',emoji:'🛁'},
+      {w:'math',hi:'th',ko:'수학',emoji:'➕'},
+      {w:'teeth',hi:'th',ko:'이빨',emoji:'🦷'},
+      {w:'thumb',hi:'th',ko:'엄지',emoji:'👍'},
+      {w:'throw',hi:'th',ko:'던지다',emoji:'🏀'},
+      {w:'thirteen',hi:'th',ko:'열셋',emoji:'1️⃣3️⃣'},
+      {w:'thank',hi:'th',ko:'감사',emoji:'🌷'}
+    ],
+    sentences:[
+      {en:'She is brushing her teeth.',ko:'그녀는 이를 닦고 있다.'},
+      {en:'I thanked my math teacher.',ko:'나는 수학 선생님에게 감사를 표했다.'},
+      {en:'He can throw thirteen balls.',ko:'그는 공 13개를 던질 수 있다.'}
+    ]},
+  { id:14, section:2, title:'/드/ 소리 나는 th', letter:'th', sound:'[드]',
+    builders:[['th','i','thi'],['th','a','tha'],['th','er','ther']],
+    words:[
+      {w:'this',hi:'th',ko:'이것',emoji:'👆'},
+      {w:'that',hi:'th',ko:'저것',emoji:'👈'},
+      {w:'these',hi:'th',ko:'이것들',emoji:'🍎'},
+      {w:'those',hi:'th',ko:'저것들',emoji:'🍀'},
+      {w:'they',hi:'th',ko:'그들',emoji:'👵'},
+      {w:'father',hi:'th',ko:'아버지',emoji:'👨'},
+      {w:'mother',hi:'th',ko:'어머니',emoji:'👩'},
+      {w:'grandfather',hi:'th',ko:'할아버지',emoji:'👴'},
+      {w:'grandmother',hi:'th',ko:'할머니',emoji:'👵'}
+    ],
+    sentences:[
+      {en:'They are my mother and father.',ko:'그들은 나의 어머니와 아버지이다.'},
+      {en:'These are my pens.',ko:'이것들은 나의 펜이다.'},
+      {en:'That is my book.',ko:'저것은 나의 책이다.'}
+    ]},
+  { id:15, section:2, title:'받침소리 /ㅇ/으로 나는 ng', letter:'ng', sound:'[ㅇ]',
+    builders:[['i','ng','ing'],['o','ng','ong']],
+    words:[
+      {w:'king',hi:'ng',ko:'왕',emoji:'👑'},
+      {w:'sing',hi:'ng',ko:'노래하다',emoji:'🎤'},
+      {w:'long',hi:'ng',ko:'긴',emoji:'📏'},
+      {w:'ring',hi:'ng',ko:'반지',emoji:'💍'},
+      {w:'wing',hi:'ng',ko:'날개',emoji:'🪽'},
+      {w:'song',hi:'ng',ko:'노래',emoji:'🎵'},
+      {w:'bring',hi:'ng',ko:'가져오다',emoji:'📦'},
+      {w:'spring',hi:'ng',ko:'봄',emoji:'🌸'},
+      {w:'wrong',hi:'ng',ko:'틀린',emoji:'❌'}
+    ],
+    sentences:[
+      {en:'Spring is coming.',ko:'봄이 오고 있다.'},
+      {en:'The king sings a song.',ko:'왕이 노래를 부른다.'},
+      {en:'The bird has long wings.',ko:'새가 긴 날개를 가지고 있다.'}
+    ]},
+
+  // VOWEL BLENDS
+  { id:16, section:3, title:'/우/ 소리 나는 oo', letter:'oo', sound:'[우]',
+    builders:[['oo','l','ool'],['oo','m','oom'],['oo','n','oon']],
+    words:[
+      {w:'moon',hi:'oo',ko:'달',emoji:'🌙'},
+      {w:'tool',hi:'oo',ko:'도구',emoji:'🔨'},
+      {w:'room',hi:'oo',ko:'방',emoji:'🛋️'},
+      {w:'spoon',hi:'oo',ko:'숟가락',emoji:'🥄'},
+      {w:'pool',hi:'oo',ko:'수영장',emoji:'🏊'},
+      {w:'broom',hi:'oo',ko:'빗자루',emoji:'🧹'},
+      {w:'bamboo',hi:'oo',ko:'대나무',emoji:'🎋'},
+      {w:'shampoo',hi:'oo',ko:'샴푸',emoji:'🧴'}
+    ],
+    sentences:[
+      {en:'She cleans a room with a broom.',ko:'그녀는 빗자루로 방을 청소한다.'},
+      {en:'I swim in the pool three times a week.',ko:'나는 일주일에 세 번 수영장에서 수영한다.'},
+      {en:'There are many bamboos.',ko:'대나무가 많이 있다.'}
+    ]},
+  { id:17, section:3, title:'/오우/ 소리 나는 ow', letter:'ow', sound:'[오우]',
+    builders:[['l','ow','low'],['r','ow','row']],
+    words:[
+      {w:'low',hi:'ow',ko:'낮은',emoji:'⬇️'},
+      {w:'slow',hi:'ow',ko:'느린',emoji:'🐢'},
+      {w:'crow',hi:'ow',ko:'까마귀',emoji:'🐦‍⬛'},
+      {w:'blow',hi:'ow',ko:'불다',emoji:'🎈'},
+      {w:'row',hi:'ow',ko:'줄',emoji:'👥'},
+      {w:'grow',hi:'ow',ko:'자라다',emoji:'🌱'},
+      {w:'bowl',hi:'ow',ko:'그릇',emoji:'🥣'},
+      {w:'show',hi:'ow',ko:'공연',emoji:'🎭'},
+      {w:'rainbow',hi:'ow',ko:'무지개',emoji:'🌈'}
+    ],
+    sentences:[
+      {en:'I blow a balloon.',ko:'나는 풍선을 분다.'},
+      {en:'The crow is flying low.',ko:'까마귀가 낮게 날고 있다.'},
+      {en:'People stand in a row for the show.',ko:'사람들이 공연을 위해 일렬로 서 있다.'}
+    ]},
+  { id:18, section:3, title:'/오/ 소리 나는 aw', letter:'aw', sound:'[오]',
+    builders:[['l','aw','law'],['s','aw','saw'],['r','aw','raw']],
+    words:[
+      {w:'law',hi:'aw',ko:'법',emoji:'⚖️'},
+      {w:'saw',hi:'aw',ko:'톱',emoji:'🪚'},
+      {w:'draw',hi:'aw',ko:'그리다',emoji:'🎨'},
+      {w:'claw',hi:'aw',ko:'발톱',emoji:'🦞'},
+      {w:'seesaw',hi:'aw',ko:'시소',emoji:'⚖️'},
+      {w:'straw',hi:'aw',ko:'빨대',emoji:'🥤'},
+      {w:'yawn',hi:'aw',ko:'하품',emoji:'🥱'},
+      {w:'lawyer',hi:'aw',ko:'변호사',emoji:'👨‍⚖️'},
+      {w:'drawer',hi:'aw',ko:'서랍',emoji:'🗄️'}
+    ],
+    sentences:[
+      {en:'I want to be a lawyer.',ko:'나는 변호사가 되고 싶다.'},
+      {en:'The saw is in the drawer.',ko:'톱이 서랍 안에 있다.'},
+      {en:'She is drawing a seesaw.',ko:'그녀는 시소를 그리고 있다.'}
+    ]},
+
+  // OTHERS
+  { id:19, section:4, title:'/어/ 소리 나는 강세 없는 a', letter:'a', sound:'[어]',
+    builders:[['a','자음','어+자음']],
+    words:[
+      {w:'agree',hi:'a',ko:'동의하다',emoji:'🤝'},
+      {w:'attack',hi:'a',ko:'공격하다',emoji:'🦁'},
+      {w:'again',hi:'a',ko:'다시',emoji:'🔄'},
+      {w:'alive',hi:'a',ko:'살아있는',emoji:'🐟'},
+      {w:'away',hi:'a',ko:'멀리',emoji:'🛤️'},
+      {w:'around',hi:'a',ko:'주변에',emoji:'🌳'},
+      {w:'avengers',hi:'a',ko:'어벤져스',emoji:'🦸'}
+    ],
+    sentences:[
+      {en:'I agree with you.',ko:'나는 너에게 동의한다.'},
+      {en:'The lion attacked the buffalo again.',ko:'사자가 물소를 또 공격했다.'},
+      {en:'I will run around the park.',ko:'나는 공원 주변을 달릴 것이다.'}
+    ]},
+  { id:20, section:4, title:'/아ㄹ/ 소리 나는 ar', letter:'ar', sound:'[아ㄹ]',
+    builders:[['a','r','ar']],
+    words:[
+      {w:'car',hi:'ar',ko:'자동차',emoji:'🚗'},
+      {w:'jar',hi:'ar',ko:'병',emoji:'🫙'},
+      {w:'arm',hi:'ar',ko:'팔',emoji:'💪'},
+      {w:'far',hi:'ar',ko:'멀리',emoji:'🌳'},
+      {w:'star',hi:'ar',ko:'별',emoji:'⭐'},
+      {w:'dark',hi:'ar',ko:'어두운',emoji:'⚫'},
+      {w:'army',hi:'ar',ko:'군대',emoji:'🪖'},
+      {w:'large',hi:'ar',ko:'큰',emoji:'🫙'},
+      {w:'garden',hi:'ar',ko:'정원',emoji:'🏡'}
+    ],
+    sentences:[
+      {en:'I have a car.',ko:'나는 자동차를 가지고 있다.'},
+      {en:'The jar is large.',ko:'그 병은 크다.'},
+      {en:'There are stars in the dark sky.',ko:'어두운 하늘에 별들이 있다.'}
+    ]},
+  { id:21, section:4, title:'/어ㄹ/ 소리 나는 er', letter:'er', sound:'[어ㄹ]',
+    builders:[['e','r','er']],
+    words:[
+      {w:'her',hi:'er',ko:'그녀의',emoji:'👩'},
+      {w:'sister',hi:'er',ko:'자매',emoji:'👭'},
+      {w:'winter',hi:'er',ko:'겨울',emoji:'⛄'},
+      {w:'water',hi:'er',ko:'물',emoji:'💧'},
+      {w:'dinner',hi:'er',ko:'저녁',emoji:'🍽️'},
+      {w:'singer',hi:'er',ko:'가수',emoji:'🎤'},
+      {w:'silver',hi:'er',ko:'은',emoji:'⚪'},
+      {w:'number',hi:'er',ko:'숫자',emoji:'🔢'},
+      {w:'leader',hi:'er',ko:'지도자',emoji:'👔'}
+    ],
+    sentences:[
+      {en:'I like winter.',ko:'나는 겨울을 좋아한다.'},
+      {en:'The singer drinks water.',ko:'그 가수는 물을 마신다.'},
+      {en:'She eats dinner with her sister.',ko:'그녀는 자매와 함께 저녁을 먹는다.'}
+    ]},
+  { id:22, section:4, title:'ild, ind에서 알파벳 이름으로 소리 나는 i', letter:'i', sound:'[아이]',
+    builders:[['i','ld','ild'],['i','nd','ind']],
+    words:[
+      {w:'mild',hi:'i',ko:'온화한',emoji:'🌡️'},
+      {w:'kind',hi:'i',ko:'친절한',emoji:'☂️'},
+      {w:'child',hi:'i',ko:'아이',emoji:'🧒'},
+      {w:'find',hi:'i',ko:'찾다',emoji:'🔍'},
+      {w:'wild',hi:'i',ko:'야생의',emoji:'🦁'},
+      {w:'mind',hi:'i',ko:'마음',emoji:'🧠'},
+      {w:'remind',hi:'i',ko:'상기시키다',emoji:'📅'},
+      {w:'behind',hi:'i',ko:'뒤에',emoji:'🚪'}
+    ],
+    sentences:[
+      {en:'You are a kind child!',ko:'너는 친절한 아이구나!'},
+      {en:'I like wild plants.',ko:'나는 야생 식물을 좋아한다.'},
+      {en:'His mind is mild.',ko:'그의 마음은 온화하다.'},
+      {en:'Let me remind you that you will sit behind Jane.',ko:'네가 제인 뒤에 앉을 거라는 걸 다시 알려줄게.'}
+    ]}
+];
+
+/* ============ HOME RENDER ============ */
+const sectionTitles = ['짧게','알파벳 이름','두 자음','두 모음','기타'];
+function renderHome() {
+  const containers = {
+    0:'grid-short', 1:'grid-long', 2:'grid-cons', 3:'grid-vow', 4:'grid-etc'
+  };
+  UNITS.forEach(u => {
+    const card = document.createElement('button');
+    card.className = 'unit-card';
+    card.dataset.section = u.section;
+    card.dataset.unit = u.id;
+    card.innerHTML = `
+      <div class="corner"></div>
+      <div class="num">${String(u.id).padStart(2,'0')}</div>
+      <div>
+        <div class="letters">${u.letter}</div>
+        <div class="label">${u.title.replace(/^.*?(?:나는|소리)\s?/, '').slice(0, 20)}<br><span style="color:var(--accent);font-weight:800;">${u.sound}</span></div>
+      </div>
+    `;
+    card.addEventListener('click', () => openUnit(u.id));
+    document.getElementById(containers[u.section]).appendChild(card);
+  });
+}
+
+/* ============ INTRO (CONSONANTS) ============ */
+function renderIntro() {
+  const view = document.getElementById('unitView');
+  view.innerHTML = `
+    <div class="unit-banner">
+      <div class="unit-banner-num">00</div>
+      <div class="unit-banner-title">알파벳 자음 21자 소리</div>
+    </div>
+    <div class="step-head">
+      <div class="step-badge">자음 소리표</div>
+      <div class="step-desc">각 자음의 대표 음가와 단어를 익혀보세요</div>
+    </div>
+    <div class="consonant-grid" id="consonantGrid"></div>
+    <div class="unit-foot">
+      <strong>💡 학습 팁:</strong> Cc와 Gg는 두 가지 소리가 있어요. c, g 다음에 e, i, y가 오면 부드러운 소리로 나요! Yy는 단어 중간이나 끝에 가면 모음 소리로 변해요.
+    </div>
+  `;
+  const grid = document.getElementById('consonantGrid');
+  CONSONANTS.forEach(([letter, sound, word, mean]) => {
+    const card = document.createElement('button');
+    card.className = 'cons-card';
+    card.innerHTML = `
+      <div class="cons-letter">${letter}</div>
+      <div class="cons-sound">${sound}</div>
+      <div class="cons-word">${word}</div>
+      <div class="cons-mean">${mean}</div>
+    `;
+    card.addEventListener('click', () => speak(word));
+    grid.appendChild(card);
+  });
+}
+
+/* ============ UNIT RENDER ============ */
+function renderUnit(u) {
+  const view = document.getElementById('unitView');
+  view.innerHTML = `
+    <div class="unit-banner">
+      <div class="unit-banner-num">${String(u.id).padStart(2,'0')}</div>
+      <div class="unit-banner-title">${u.title} <span style="color:var(--accent)">${u.sound}</span></div>
+    </div>
+
+    <div class="step-tabs">
+      <button class="step-tab active" data-step="1">STEP 1<br><span style="font-size:10px;opacity:0.8;">소리 만들기</span></button>
+      <button class="step-tab" data-step="2">STEP 2<br><span style="font-size:10px;opacity:0.8;">단어 익히기</span></button>
+      <button class="step-tab" data-step="3">STEP 3<br><span style="font-size:10px;opacity:0.8;">문장 읽기</span></button>
+      <button class="step-tab" data-step="4">STEP 4<br><span style="font-size:10px;opacity:0.8;">퀴즈</span></button>
+    </div>
+
+    <div class="step-panel active" data-panel="1">
+      <div class="step-head">
+        <div class="step-badge">STEP 1</div>
+        <div class="step-desc">소리를 합쳐 읽어보세요. 타일을 눌러 들어보세요.</div>
+      </div>
+      <div class="sound-builders" id="builders"></div>
+    </div>
+
+    <div class="step-panel" data-panel="2">
+      <div class="step-head">
+        <div class="step-badge">STEP 2</div>
+        <div class="step-desc">${u.sound}가 포함된 단어. 카드를 눌러 들어보세요.</div>
+      </div>
+      <div class="word-grid" id="words"></div>
+    </div>
+
+    <div class="step-panel" data-panel="3">
+      <div class="step-head">
+        <div class="step-badge">STEP 3</div>
+        <div class="step-desc">문장을 소리 내어 읽어보세요.</div>
+      </div>
+      <div class="sentence-list" id="sentences"></div>
+    </div>
+
+    <div class="step-panel" data-panel="4">
+      <div class="step-head">
+        <div class="step-badge">STEP 4</div>
+        <div class="step-desc">배운 단어로 퀴즈를 풀어봐요!</div>
+      </div>
+      <div class="quiz-box" id="quizBox"></div>
+    </div>
+
+    <div class="unit-foot">
+      <strong>📚 다음 단계:</strong> 영어 교과서 맨 뒤 어휘목록에서 ${u.sound} 소리가 나는 단어를 찾아보세요!
+    </div>
+  `;
+
+  // Build STEP 1
+  const buildersEl = document.getElementById('builders');
+  u.builders.forEach(b => {
+    const row = document.createElement('div');
+    row.className = 'builder';
+    const t1 = document.createElement('button');
+    t1.className = 'b-tile';
+    t1.textContent = b[0] || '-';
+    t1.onclick = () => speak(b[0] || '');
+    const op1 = document.createElement('span'); op1.className = 'b-op'; op1.textContent = '+';
+    const t2 = document.createElement('button');
+    t2.className = 'b-tile';
+    t2.textContent = b[1];
+    t2.onclick = () => speak(b[1]);
+    const op2 = document.createElement('span'); op2.className = 'b-op'; op2.textContent = '=';
+    const t3 = document.createElement('button');
+    t3.className = 'b-tile solid';
+    t3.textContent = b[2];
+    t3.onclick = () => speak(b[2]);
+    row.append(t1, op1, t2, op2, t3);
+    buildersEl.appendChild(row);
+  });
+
+  // Build STEP 2
+  const wordsEl = document.getElementById('words');
+  u.words.forEach(w => {
+    const c = document.createElement('button');
+    c.className = 'word-card';
+    const highlighted = w.w.replace(new RegExp(w.hi, 'i'), m => `<span class="hi">${m}</span>`);
+    c.innerHTML = `
+      <span class="img">${w.emoji}</span>
+      <div class="word">${highlighted}</div>
+      <div class="ko">${w.ko}</div>
+      <div class="play">▶</div>
+    `;
+    c.onclick = () => speak(w.w);
+    wordsEl.appendChild(c);
+  });
+
+  // Build STEP 3
+  const sentEl = document.getElementById('sentences');
+  u.sentences.forEach((s, i) => {
+    const c = document.createElement('div');
+    c.className = 'sentence-card';
+    c.innerHTML = `
+      <div class="s-num">${i+1}</div>
+      <div class="s-content">
+        <div class="s-en">${s.en}</div>
+        <div class="s-ko">${s.ko}</div>
+      </div>
+      <button class="s-play">▶</button>
+    `;
+    c.querySelector('.s-play').onclick = () => speak(s.en);
+    sentEl.appendChild(c);
+  });
+
+  // Tab switching
+  view.querySelectorAll('.step-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      view.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+      view.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      view.querySelector(`.step-panel[data-panel="${tab.dataset.step}"]`).classList.add('active');
+      if (tab.dataset.step === '4') buildQuiz(u);
+    });
+  });
+}
+
+/* ============ QUIZ ============ */
+function buildQuiz(u) {
+  const box = document.getElementById('quizBox');
+  const words = [...u.words].sort(() => Math.random() - 0.5).slice(0, Math.min(5, u.words.length));
+  let idx = 0, correct = 0;
+
+  function render() {
+    if (idx >= words.length) {
+      box.innerHTML = `
+        <div class="quiz-emoji">${correct === words.length ? '🎉' : correct >= words.length/2 ? '👏' : '💪'}</div>
+        <div style="font-family:'Fraunces',serif;font-weight:900;font-size:32px;margin-bottom:8px;">
+          ${correct} / ${words.length}
+        </div>
+        <div style="color:var(--ink-soft);font-weight:700;margin-bottom:20px;">
+          ${correct === words.length ? '완벽해요! 정말 잘했어요!' : correct >= words.length/2 ? '잘했어요! 다시 한번 해볼까요?' : '괜찮아요, 다시 도전!'}
+        </div>
+        <button class="quiz-restart show" id="restart">다시 풀기 🔄</button>
+      `;
+      document.getElementById('restart').onclick = () => buildQuiz(u);
+      return;
+    }
+
+    const q = words[idx];
+    const wrong = u.words.filter(w => w.w !== q.w).sort(() => Math.random() - 0.5).slice(0, 3);
+    const options = [q, ...wrong].sort(() => Math.random() - 0.5);
+
+    const dots = words.map((_, i) =>
+      `<div class="q-dot ${i < idx ? 'done' : i === idx ? 'current' : ''}"></div>`
+    ).join('');
+
+    box.innerHTML = `
+      <div class="quiz-progress">${dots}</div>
+      <div class="quiz-question">이 그림에 맞는 단어는?</div>
+      <div class="quiz-emoji">${q.emoji}</div>
+      <div class="quiz-options" id="qOpts"></div>
+    `;
+
+    const opts = document.getElementById('qOpts');
+    options.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'q-opt';
+      btn.textContent = o.w;
+      btn.onclick = () => {
+        if (o.w === q.w) {
+          btn.classList.add('correct');
+          correct++;
+          speak(q.w);
+          setTimeout(() => { idx++; render(); }, 700);
+        } else {
+          btn.classList.add('wrong');
+          opts.querySelectorAll('.q-opt').forEach(b => {
+            if (b.textContent === q.w) b.classList.add('correct');
+          });
+          setTimeout(() => { idx++; render(); }, 1100);
+        }
+      };
+      opts.appendChild(btn);
+    });
+  }
+  render();
+}
+
+/* ============ SPEECH ============ */
+function speak(text) {
+  if (!text || !text.trim()) return;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  } else {
+    showToast('이 브라우저는 음성을 지원하지 않아요');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+/* ============ NAVIGATION ============ */
+function openUnit(id) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('unitView').classList.add('active');
+  document.getElementById('backBtn').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (id === 'intro') {
+    renderIntro();
+  } else {
+    const u = UNITS.find(x => x.id === id);
+    if (u) renderUnit(u);
+  }
+}
+
+function goHome() {
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('unitView').classList.remove('active');
+  document.getElementById('backBtn').classList.remove('show');
+  window.speechSynthesis && window.speechSynthesis.cancel();
+}
+
+document.getElementById('backBtn').addEventListener('click', goHome);
+
+// Intro card
+document.querySelector('.intro-card').addEventListener('click', () => openUnit('intro'));
+
+// Init
+renderHome();
+</script>
+</body>
+</html>
